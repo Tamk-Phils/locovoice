@@ -1,10 +1,15 @@
 'use client';
+/*
+ * Edwin - Neural Intelligence Layer
+ * A high-performance, premium local AI experience.
+ */
 
 import React, { useState, useRef, useEffect } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import {
-  Send, Loader2, Sparkles, User, Bot, Command, Mic, MicOff, Volume2, VolumeX
+  Send, Loader2, Sparkles, User, Bot, Command, Mic, MicOff, Volume2, VolumeX, 
+  Cpu, Zap, Shield, ChevronRight
 } from 'lucide-react';
 
 interface Message {
@@ -13,10 +18,10 @@ interface Message {
 }
 
 const SUGGESTIONS = [
-  'Define quantum computing in simple terms',
-  'Write a professional email for a project pitch',
-  'Help me debug a React useEffect hook',
-  'Summarise the latest trends in AI for 2024',
+  'Explain the concept of quantum entanglement',
+  'Draft a pitch deck for a decentralized energy startup',
+  'Code a clean-up function for React WebSockets',
+  'Analyze the impact of AI on creative industries'
 ];
 
 export default function ChatPage() {
@@ -50,7 +55,7 @@ export default function ChatPage() {
   }, [input]);
 
   // ──────────────────────────────────────────────
-  // Submit
+  // Submit Logic
   // ──────────────────────────────────────────────
   const performSubmit = async (userText: string) => {
     const userMsg: Message = { role: 'user', content: userText };
@@ -93,7 +98,6 @@ export default function ChatPage() {
               // Process sentences for TTS
               if (isVoiceEnabled) {
                 const remainingText = aiContent.slice(lastProcessedSentenceIndexRef.current);
-                // Trigger on punctuation OR if we have > 60 chars and see a space (fallback)
                 const sentenceEndRegex = /[^.!?]+[.!?]+|[^.!?]{60,}(?=\s)/g;
                 const sentences = remainingText.match(sentenceEndRegex);
                 
@@ -106,7 +110,6 @@ export default function ChatPage() {
                     }
                   }
                 } else if (remainingText.split(' ').length > 15) {
-                  // Fallback: trigger after 15 words if no punctuation found yet
                   handleTTS(remainingText.trim());
                   lastProcessedSentenceIndexRef.current += remainingText.length;
                 }
@@ -117,7 +120,6 @@ export default function ChatPage() {
         }
       }
 
-      // Handle any remaining text after stream ends
       if (isVoiceEnabled) {
         const finalFragment = aiContent.slice(lastProcessedSentenceIndexRef.current).trim();
         if (finalFragment.length > 0) {
@@ -125,7 +127,7 @@ export default function ChatPage() {
         }
       }
     } catch {
-      const msg = 'Error connecting to Ade engine.';
+      const msg = 'Connectivity interrupted. Neural engine offline.';
       setMessages((prev) => [...prev, { role: 'assistant', content: msg }]);
     } finally {
       setIsLoading(false);
@@ -197,8 +199,7 @@ export default function ChatPage() {
       recorder.start();
       setIsRecording(true);
     } catch (err) {
-      console.error('Recording error:', err);
-      alert('Could not access microphone');
+      console.error('Microphone access denied:', err);
     }
   };
 
@@ -213,7 +214,6 @@ export default function ChatPage() {
     setIsLoading(true);
     try {
       const formData = new FormData();
-      // Ensure we provide a filename for the blob
       formData.append('audio', blob, 'recording.wav');
 
       const res = await fetch('/api/stt', {
@@ -227,7 +227,7 @@ export default function ChatPage() {
         performSubmit(text);
       }
     } catch (err) {
-      console.error('STT error:', err);
+      console.error('STT failure:', err);
     } finally {
       setIsLoading(false);
     }
@@ -241,63 +241,69 @@ export default function ChatPage() {
     performSubmit(text);
   };
 
-  const handleSuggestion = (s: string) => {
-    if (isLoading) return;
-    performSubmit(s);
-  };
-
   return (
-    <div className="ade-root">
+    <div className="edwin-root">
+      <div className="light-orb" />
+      <div className="light-orb orb-2" />
+
       {/* ── HEADER ── */}
-      <header className="ade-header">
-        <div className="ade-logo">
-          <div className="ade-logo-icon">
-            <Sparkles size={22} color="white" fill="white" />
+      <header className="edwin-header">
+        <div className="edwin-logo">
+          <div className="edwin-logo-icon">
+            <Cpu size={22} color="white" />
           </div>
           <div>
-            <div className="ade-logo-text">Ade v2.0</div>
-            <div className="ade-logo-sub">Neural Intelligence Layer</div>
+            <div className="edwin-logo-text">Edwin</div>
+            <div className="edwin-logo-sub">Neural Intelligence Layer</div>
           </div>
         </div>
-        <div className="flex items-center gap-3">
-           <button 
-             onClick={() => setIsVoiceEnabled(!isVoiceEnabled)}
-             className={`px-3 py-1.5 rounded-full border flex items-center gap-2 transition-all duration-300 ${
-               isVoiceEnabled 
-                 ? 'bg-blue-500/20 border-blue-500/40 text-blue-400' 
-                 : 'bg-zinc-800/50 border-zinc-700 text-zinc-500 hover:text-zinc-300'
-             }`}
-             title={isVoiceEnabled ? 'Disable Voice Mode' : 'Enable Voice Mode'}
-           >
-             {isVoiceEnabled ? <Volume2 size={16} /> : <VolumeX size={16} />}
-             <span className="text-[10px] font-bold uppercase tracking-wider">
-               {isVoiceEnabled ? 'Voice On' : 'Voice Off'}
-             </span>
-           </button>
 
-           <div className="px-3 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-xs font-semibold text-blue-400 uppercase tracking-widest flex items-center gap-2">
-             <div className="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse" />
-             Local Edge
-           </div>
+        <div className="flex items-center gap-4">
+          <div className="hidden md:flex items-center gap-6 mr-4">
+            <div className="flex items-center gap-2 text-[10px] font-bold text-zinc-500 uppercase tracking-widest">
+              <Shield size={12} className="text-emerald-500" /> Secure
+            </div>
+            <div className="flex items-center gap-2 text-[10px] font-bold text-zinc-500 uppercase tracking-widest">
+              <Zap size={12} className="text-violet-500" /> Low Latency
+            </div>
+          </div>
+
+          <button 
+            onClick={() => setIsVoiceEnabled(!isVoiceEnabled)}
+            className={`px-4 py-2 rounded-2xl border flex items-center gap-3 transition-all duration-500 ${
+              isVoiceEnabled 
+                ? 'bg-violet-500/10 border-violet-500/40 text-violet-400 shadow-[0_0_15px_rgba(139,92,246,0.2)]' 
+                : 'bg-zinc-900/50 border-zinc-800 text-zinc-500 hover:text-zinc-300'
+            }`}
+          >
+            {isVoiceEnabled ? <Volume2 size={16} /> : <VolumeX size={16} />}
+            <span className="text-[10px] font-extrabold uppercase tracking-widest">
+              Voice {isVoiceEnabled ? 'Active' : 'Muted'}
+            </span>
+          </button>
         </div>
       </header>
 
       {/* ── MESSAGES ── */}
-      <div className="ade-messages">
+      <div className="edwin-messages">
         {messages.length === 0 && (
           <div className="empty-state">
-            <div className="empty-icon">
-              <Command size={80} />
+            <div className="neural-core">
+              <div className="core-ring" />
+              <div className="core-ring" />
+              <div className="core-center" />
             </div>
-            <h1 className="empty-title">Welcome to Ade</h1>
+            <h1 className="empty-title">Initiate Protocol</h1>
             <p className="empty-sub">
-              Experience the future of private, fast, and fully local intelligence. 
-              What shall we create today?
+              Edwin is ready. Fully local, exceptionally private, and optimized for high-velocity intelligence.
             </p>
-            <div className="suggestion-chips">
+            <div className="suggestion-grid">
               {SUGGESTIONS.map((s) => (
-                <button key={s} className="chip" onClick={() => handleSuggestion(s)}>
-                  {s}
+                <button key={s} className="suggestion-card" onClick={() => performSubmit(s)}>
+                  <div className="flex items-center justify-between">
+                    <span>{s}</span>
+                    <ChevronRight size={14} className="opacity-0 group-hover:opacity-100 transition-opacity" />
+                  </div>
                 </button>
               ))}
             </div>
@@ -309,16 +315,14 @@ export default function ChatPage() {
             <div className={`msg-avatar ${m.role === 'user' ? 'user-av' : 'ai-av'}`}>
               {m.role === 'user' ? <User size={18} /> : <Sparkles size={18} />}
             </div>
-            <div className="msg-body">
-              <div className="msg-bubble">
-                {m.role === 'assistant' ? (
-                  <div className="prose">
-                    <ReactMarkdown remarkPlugins={[remarkGfm]}>{m.content}</ReactMarkdown>
-                  </div>
-                ) : (
-                  m.content
-                )}
-              </div>
+            <div className="msg-bubble">
+              {m.role === 'assistant' ? (
+                <div className="prose">
+                  <ReactMarkdown remarkPlugins={[remarkGfm]}>{m.content}</ReactMarkdown>
+                </div>
+              ) : (
+                m.content
+              )}
             </div>
           </div>
         ))}
@@ -328,12 +332,10 @@ export default function ChatPage() {
             <div className="msg-avatar ai-av">
               <Loader2 size={18} className="animate-spin" />
             </div>
-            <div className="msg-body">
-              <div className="typing-dots">
-                <div className="typing-dot" />
-                <div className="typing-dot" />
-                <div className="typing-dot" />
-              </div>
+            <div className="typing-indicator">
+              <div className="dot" />
+              <div className="dot" />
+              <div className="dot" />
             </div>
           </div>
         )}
@@ -342,11 +344,11 @@ export default function ChatPage() {
       </div>
 
       {/* ── INPUT ── */}
-      <div className="ade-input-area">
-        <form onSubmit={handleSubmit} className="input-frame">
+      <div className="edwin-input-area">
+        <form onSubmit={handleSubmit} className="input-container">
           <textarea
             ref={textareaRef}
-            className="ade-textarea"
+            className="edwin-textarea"
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={(e) => {
@@ -355,32 +357,32 @@ export default function ChatPage() {
                 handleSubmit();
               }
             }}
-            placeholder="Search neural paths or message Ade..."
+            placeholder="Command Edwin..."
             rows={1}
           />
 
           {isRecording && (
-            <div className="voice-visualizer">
-              <div className="vis-bar" />
-              <div className="vis-bar" />
-              <div className="vis-bar" />
-              <div className="vis-bar" />
-              <div className="vis-bar" />
+            <div className="visualizer">
+              <div className="v-bar" />
+              <div className="v-bar" />
+              <div className="v-bar" />
+              <div className="v-bar" />
             </div>
           )}
 
           <button
             type="button"
-            className={`mic-btn ${isRecording ? 'recording' : ''}`}
+            className={`action-btn mic-btn ${isRecording ? 'recording' : ''}`}
             onClick={isRecording ? stopRecording : startRecording}
             disabled={isLoading}
+            title={isRecording ? 'Stop Recording' : 'Voice Command'}
           >
             {isRecording ? <MicOff size={20} /> : <Mic size={20} />}
           </button>
 
           <button
             type="submit"
-            className="send-btn"
+            className="action-btn send-btn"
             disabled={isLoading || (!input.trim() && !isRecording)}
           >
             {isLoading
@@ -389,7 +391,7 @@ export default function ChatPage() {
           </button>
         </form>
 
-        <p className="ade-footer">Private · Secured · Locally Hosted Intelligence</p>
+        <p className="edwin-footer">Local Edge Node · Obsidian Core v3.0</p>
       </div>
     </div>
   );

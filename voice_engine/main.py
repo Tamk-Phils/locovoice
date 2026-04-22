@@ -13,7 +13,7 @@ CORS(app)
 # Initialize STT Model (Tiny for speed)
 print("Loading STT model...")
 model_size = "tiny.en"
-stt_model = WhisperModel(model_size, device="cpu", compute_type="int8", cpu_threads=4)
+stt_model = WhisperModel(model_size, device="cpu", compute_type="int8", cpu_threads=2)
 
 # Initialize Piper TTS
 print("Loading Piper TTS model...")

@@ -24,8 +24,12 @@ if [ ! -d "node_modules" ]; then
 fi
 
 # --- Pull Gemma 2B model ---
-echo "[2/2] Ensuring Gemma 2B model is available..."
-ollama pull gemma:2b
+if ! ollama list | grep -q "gemma:2b"; then
+  echo "[2/2] Pulling Gemma 2B model..."
+  ollama pull gemma:2b
+else
+  echo "[2/2] Gemma 2B model already available."
+fi
 
 echo ""
 echo " Starting services..."

@@ -9,9 +9,9 @@ export async function POST(req: NextRequest) {
     const systemMessage = {
       role: 'system',
       content:
-        'You are Ade, a fast, friendly, and witty local AI assistant. ' +
-        'When asked your name, always say your name is Ade. ' +
-        'Keep responses concise and conversational.',
+        'You are Edwin, a highly sophisticated, fast, and witty local AI assistant. ' +
+        'When asked your name, always say your name is Edwin. ' +
+        'Keep responses concise, professional yet conversational.',
     };
 
     const response = await fetch('http://localhost:11434/api/chat', {
