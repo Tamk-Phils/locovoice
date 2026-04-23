@@ -1,17 +1,17 @@
-# Edwin ⚡ — Your Ultra-Fast Neural Assistant
+# LOCO ⚡ — Your Ultra-Fast Neural Intelligence Layer
 
-Edwin is a private, lightning-fast AI companion that lives entirely on your computer. No cloud, no subscriptions, and 100% privacy. 
+LOCO is a private, lightning-fast AI companion that lives entirely on your computer. No cloud, no subscriptions, and 100% privacy. 
 
-Built for speed, Edwin features **real-time voice interaction** with sub-2-second response times, powered by local neural models and an obsidian-grade design system.
+Built for performance, LOCO features **real-time voice interaction** with sub-2-second response times, powered by local neural models and a premium "Obsidian-Gold" design system.
 
 ---
 
 ## 🚀 How to Get Started (No Coding Required!)
 
-Follow these 3 simple steps to get Edwin running on your machine.
+Follow these 3 simple steps to get LOCO running on your machine.
 
 ### Step 1: Install the "Brains" 🧠
-You need two main tools to run Edwin:
+You need three main tools to run LOCO:
 1.  **Ollama**: This runs the AI model (Gemma 2B).
     *   👉 [Download Ollama here](https://ollama.ai) (Click Download and run the installer).
 2.  **Node.js**: This runs the app interface.
@@ -25,8 +25,8 @@ Once Ollama is installed, open your terminal (Command Prompt on Windows, Termina
 ollama pull gemma:2b
 ```
 
-### Step 3: Run Edwin! ⚡
-Go to the folder where you downloaded Edwin and:
+### Step 3: Run LOCO! ⚡
+Go to the folder where you downloaded LOCO and:
 
 **On Windows:**
 *   Double-click the file named `start.bat`.
@@ -40,21 +40,22 @@ Go to the folder where you downloaded Edwin and:
 
 ---
 
-## 🎙️ Voice Mode
-Edwin is optimized for voice. 
-1.  Click the **"Voice Off"** button in the top right to enable voice.
-2.  Click the **Microphone** icon to start speaking.
-3.  Click it again when you're done. 
-4.  Edwin will transcribe your speech and talk back to you in **under 2 seconds!**
+## 🎙️ Voice Mode & Customization
+LOCO is optimized for voice. 
+1.  Click the **"Voice Live"** button in the header to enable voice.
+2.  **Acoustic Engine**: Toggle between **Male** and **Female** voices in the sidebar.
+3.  **Cognitive Mode**: Choose between **Creative**, **Precise**, or **Witty** personalities.
+4.  Click the **Microphone** icon to start speaking. Click it again when you're done. 
+5.  LOCO will transcribe your speech and talk back to you instantly!
 
 ---
 
 ## 🛠️ Features
 *   **100% Local**: No data ever leaves your device.
-*   **Obsidian Design System**: A premium, state-of-the-art UI with mesh gradients and fluid animations.
+*   **Obsidian-Gold Design**: A premium, state-of-the-art UI with gold accents, deep charcoal textures, and fluid micro-animations.
 *   **Gemma 2B Power**: Small but mighty model for fast, witty responses.
-*   **Sentence Streaming**: Starts talking back as soon as the first sentence is ready.
-*   **Neural Core**: Animated assistant state visualization.
+*   **Multi-Voice Engine**: Support for both male and female voices.
+*   **Context Dashboard**: Real-time system health and latency monitoring.
 
 ---
 
@@ -64,7 +65,7 @@ Edwin is optimized for voice.
 | :--- | :--- |
 | **"Command not found"** | Make sure you restarted your terminal after installing Node.js or Ollama. |
 | **"Microphone access denied"** | Click the lock icon in your browser's address bar and allow microphone permissions. |
-| **Slow responses** | Close other heavy apps (like games or video editors) to free up CPU/GPU. |
+| **Slow responses** | Close other heavy apps to free up resources. |
 | **Nothing happens when I click mic** | Make sure the `voice_engine` is running (check the terminal logs). |
 
 ---

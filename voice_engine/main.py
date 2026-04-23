@@ -13,15 +13,24 @@ CORS(app)
 # Initialize STT Model (Tiny for speed)
 print("Loading STT model...")
 model_size = "tiny.en"
-stt_model = WhisperModel(model_size, device="cpu", compute_type="int8", cpu_threads=2)
+stt_model = WhisperModel(model_size, device="cpu", compute_type="int8", cpu_threads=4)
 
 # Initialize Piper TTS
-print("Loading Piper TTS model...")
-model_path = os.path.join(os.path.dirname(__file__), "models", "voice.onnx")
-config_path = model_path + ".json"
-# Check for GPU if possible (Piper on GPU is blazing fast)
-# However, Piper-TTS usually runs on CPU by default in this setup.
-voice = PiperVoice.load(model_path, config_path=config_path, use_cuda=False)
+print("Loading Piper TTS models...")
+models_dir = os.path.join(os.path.dirname(__file__), "models")
+
+# Load Female Voice
+female_model = os.path.join(models_dir, "female_voice.onnx")
+female_config = female_model + ".json"
+voice_female = PiperVoice.load(female_model, config_path=female_config, use_cuda=False)
+
+# Load Male Voice
+male_model = os.path.join(models_dir, "male_voice.onnx")
+male_config = male_model + ".json"
+voice_male = PiperVoice.load(male_model, config_path=male_config, use_cuda=False)
+
+# Default voice
+voice = voice_female
 
 @app.route('/stt', methods=['POST'])
 def stt():
@@ -56,13 +65,17 @@ def tts():
         return jsonify({"error": "No text provided"}), 400
 
     try:
+        voice_type = data.get('voice', 'female')
+        speed = float(data.get('speed', 1.0))
+        current_voice = voice_male if voice_type == 'male' else voice_female
+
         temp_audio = tempfile.NamedTemporaryFile(suffix=".wav", delete=False)
         temp_path = temp_audio.name
         temp_audio.close()
 
         with wave.open(temp_path, "wb") as wav_file:
             params_set = False
-            for chunk in voice.synthesize(text):
+            for chunk in current_voice.synthesize(text, length_scale=speed):
                 if not params_set:
                     wav_file.setnchannels(chunk.sample_channels)
                     wav_file.setsampwidth(chunk.sample_width)

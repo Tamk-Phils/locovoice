@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 
 export async function POST(req: NextRequest) {
   try {
-    const { text } = await req.json();
+    const { text, voice = 'female', speed = 1.0 } = await req.json();
 
     if (!text) {
       return NextResponse.json({ error: 'No text provided' }, { status: 400 });
@@ -11,7 +11,7 @@ export async function POST(req: NextRequest) {
     const response = await fetch('http://localhost:5001/tts', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ text }),
+      body: JSON.stringify({ text, voice, speed }),
     });
 
     if (!response.ok) {

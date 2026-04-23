@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Edwin — Your Neural Assistant",
-  description: "Edwin: a fast, local AI assistant powered by Ollama.",
+  title: "Loco — Your Neural Assistant",
+  description: "Loco: a fast, local AI assistant powered by Ollama.",
 };
 
 export default function RootLayout({

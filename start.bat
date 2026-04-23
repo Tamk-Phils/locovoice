@@ -1,10 +1,10 @@
 @echo off
-title Ade AI - Startup
+title Loco AI - Startup
 color 0B
 
 echo.
 echo  ==========================================
-echo    ADE - Your Local AI Assistant
+echo    LOCO - Your Local AI Assistant
 echo  ==========================================
 echo.
 

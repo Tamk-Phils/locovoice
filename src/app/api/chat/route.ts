@@ -4,14 +4,23 @@ export const runtime = 'edge';
 
 export async function POST(req: NextRequest) {
   try {
-    const { messages, model = 'gemma:2b' } = await req.json();
+    const { messages, model = 'gemma:2b', personality = 'precise' } = await req.json();
+
+    let personalityPrompt = 'Keep responses concise, professional yet conversational.';
+    if (personality === 'creative') {
+      personalityPrompt = 'Be imaginative, poetic, and expansive in your responses. Use metaphors and creative analogies.';
+    } else if (personality === 'witty') {
+      personalityPrompt = 'Be sharp, humorous, and slightly sarcastic. Use clever wordplay and keep it entertaining.';
+    } else if (personality === 'precise') {
+      personalityPrompt = 'Be extremely factual, structured, and logical. Use bullet points and focus on technical accuracy.';
+    }
 
     const systemMessage = {
       role: 'system',
       content:
-        'You are Edwin, a highly sophisticated, fast, and witty local AI assistant. ' +
-        'When asked your name, always say your name is Edwin. ' +
-        'Keep responses concise, professional yet conversational.',
+        `You are Loco, a highly sophisticated, fast, and local AI assistant. Your current cognitive mode is: ${personality.toUpperCase()}. ` +
+        'When asked your name, always say your name is Loco. ' +
+        personalityPrompt,
     };
 
     const response = await fetch('http://localhost:11434/api/chat', {
